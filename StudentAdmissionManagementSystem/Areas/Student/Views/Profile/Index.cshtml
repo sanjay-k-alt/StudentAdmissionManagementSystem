@@ -1,0 +1,77 @@
+﻿@model StudentAdmissionManagementSystem.ViewModels.StudentProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="student-profile-page">
+    <div class="profile-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="profile-kicker">STUDENT ACCOUNT</span>
+            <h3 class="fw-bold mb-1">My Profile</h3>
+            <p class="text-muted mb-0">View and manage your personal information.</p>
+        </div>
+        <a asp-area="Student" asp-controller="Profile" asp-action="Edit" class="btn btn-primary profile-edit-button">
+            <i class="bi bi-pencil-square me-1"></i> Edit Profile
+        </a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+
+    <div class="profile-summary-card">
+        <div class="profile-identity">
+            <div class="profile-avatar">@Model.FullName.Substring(0, 1).ToUpperInvariant()</div>
+            <h5>@Model.FullName</h5>
+            <span>Student</span>
+        </div>
+        <div class="profile-details">
+            <div class="profile-detail-row"><span>Enrollment No</span><strong>@Model.EnrollmentNumber</strong></div>
+            <div class="profile-detail-row"><span>Email</span><strong>@Model.Email</strong></div>
+            <div class="profile-detail-row"><span>Phone</span><strong>@(string.IsNullOrWhiteSpace(Model.Phone) ? "Not provided" : Model.Phone)</strong></div>
+            <div class="profile-detail-row"><span>Course</span><strong>@(Model.CourseName ?? "Not assigned")</strong></div>
+            <div class="profile-detail-row"><span>Department</span><strong>@(Model.DepartmentName ?? "Not assigned")</strong></div>
+        </div>
+    </div>
+
+    <div class="dashboard-card mt-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i>Personal Information</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="profile-info-box"><div class="text-muted small">Full name</div><div class="fw-semibold">@Model.FullName</div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="profile-info-box"><div class="text-muted small">Date of birth</div><div class="fw-semibold">@(Model.DateOfBirth?.ToString("dd MMM yyyy") ?? "Not provided")</div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="profile-info-box"><div class="text-muted small">Gender</div><div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.Gender) ? "Not provided" : Model.Gender)</div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="profile-info-box"><div class="text-muted small">Address</div><div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</div></div>
+                </div>
+                <div class="col-md-4"><div class="profile-info-box"><div class="text-muted small">City</div><div class="fw-semibold">@(Model.City ?? "Not provided")</div></div></div>
+                <div class="col-md-4"><div class="profile-info-box"><div class="text-muted small">State</div><div class="fw-semibold">@(Model.State ?? "Not provided")</div></div></div>
+                <div class="col-md-4"><div class="profile-info-box"><div class="text-muted small">Postal code</div><div class="fw-semibold">@(Model.PostalCode ?? "Not provided")</div></div></div>
+            </div>
+    </div>
+</div>
+
+<style>
+    .student-profile-page { max-width: 1050px; margin: 0 auto; }
+    .profile-kicker { color: #1764d2; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+    .profile-edit-button { border-radius: 8px; padding: 10px 18px; }
+    .profile-summary-card { display: grid; grid-template-columns: 220px 1fr; gap: 25px; padding: 24px; background: #fff; border: 1px solid #e1e9f5; border-radius: 16px; box-shadow: 0 5px 20px rgba(16,43,92,.07); }
+    .profile-identity { display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid #e5ebf4; padding-right: 25px; }
+    .profile-avatar { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg,#1764d2,#4d91ed); color: #fff; font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+    .profile-identity h5 { margin: 0; color: #142a50; text-align: center; }
+    .profile-identity span { color: #71819b; font-size: 13px; margin-top: 4px; }
+    .profile-details { display: flex; flex-direction: column; justify-content: center; }
+    .profile-detail-row { display: grid; grid-template-columns: 135px 1fr; gap: 15px; padding: 10px 0; border-bottom: 1px dashed #e2e8f1; font-size: 14px; }
+    .profile-detail-row:last-child { border-bottom: 0; }
+    .profile-detail-row span { color: #71819b; }
+    .profile-detail-row strong { color: #172d52; word-break: break-word; }
+    .profile-info-box { border: 1px solid #e4eaf3; border-radius: 10px; padding: 13px 15px; height: 100%; }
+    @@media (max-width: 650px) { .profile-summary-card { grid-template-columns: 1fr; } .profile-identity { border-right: 0; border-bottom: 1px solid #e5ebf4; padding: 0 0 20px; } .profile-detail-row { grid-template-columns: 110px 1fr; } }
+</style>

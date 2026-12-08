@@ -1,0 +1,84 @@
+﻿@model StudentAdmissionManagementSystem.ViewModels.StudentRegisterViewModel
+
+@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-art register-art">
+            <div class="auth-brand"><i class="bi bi-mortarboard-fill"></i><span>Student Admission<br /><small>Management System</small></span></div>
+            <div class="auth-art-content"><i class="bi bi-person-plus auth-art-icon"></i><h2>Build your future.</h2><p>Create your student account and apply online.</p></div>
+        </div>
+        <div class="auth-form-panel">
+            <div class="auth-heading"><span class="auth-kicker">GET STARTED</span><h2>Student Registration</h2><p>Create your account in a few simple steps.</p></div>
+
+                <form asp-controller="Account" asp-action="Register" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="auth-field">
+                        <label asp-for="FullName" class="form-label">
+                            Full Name
+                        </label>
+                        <div class="input-icon"><i class="bi bi-person"></i><input asp-for="FullName" class="form-control" placeholder="Enter your full name" /></div>
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Email" class="form-label">
+                            Email
+                        </label>
+                        <div class="input-icon"><i class="bi bi-envelope"></i><input asp-for="Email" class="form-control" placeholder="Enter your email" /></div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="PhoneNumber" class="form-label">
+                            Phone Number
+                        </label>
+                        <div class="input-icon"><i class="bi bi-telephone"></i><input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" /></div>
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Role" class="form-label">Account Type</label>
+                        <select asp-for="Role" class="form-select">
+                            <option value="Student">Student</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                        <span asp-validation-for="Role" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Password" class="form-label">
+                            Password
+                        </label>
+                        <div class="input-icon"><i class="bi bi-lock"></i><input asp-for="Password" class="form-control" placeholder="Create a password" /><button type="button" class="password-toggle" data-target="Password"><i class="bi bi-eye"></i></button></div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="ConfirmPassword" class="form-label">
+                            Confirm Password
+                        </label>
+                        <div class="input-icon"><i class="bi bi-lock"></i><input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" /><button type="button" class="password-toggle" data-target="ConfirmPassword"><i class="bi bi-eye"></i></button></div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn auth-submit w-100">Register <i class="bi bi-arrow-right ms-1"></i></button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Already registered? <a asp-controller="Account" asp-action="Login">Login</a>
+                </p>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/auth.js"></script>
+}

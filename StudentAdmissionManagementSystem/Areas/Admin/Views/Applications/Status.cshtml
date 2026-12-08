@@ -1,0 +1,141 @@
+﻿@model StudentAdmissionManagementSystem.Models.AdmissionApplication
+
+@{
+    ViewData["Title"] = "Application Status";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var status = Model.Status ?? "Pending";
+
+    var statusClass = status == "Approved"
+        ? "success"
+        : status == "Rejected"
+            ? "danger"
+            : "warning";
+
+    var statusIcon = status == "Approved"
+        ? "bi-check-circle-fill"
+        : status == "Rejected"
+            ? "bi-x-circle-fill"
+            : "bi-clock-fill";
+}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Application Status</h2>
+            <p class="text-muted mb-0">
+                Check the current admission application status.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Applications"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Applications
+        </a>
+    </div>
+
+    <!-- Status Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body text-center py-5">
+
+            <i class="bi @statusIcon text-@statusClass"
+               style="font-size: 55px;"></i>
+
+            <h3 class="fw-bold mt-3">Application @status</h3>
+
+            <span class="badge bg-@statusClass fs-6 px-4 py-2">
+                @status
+            </span>
+
+            <p class="text-muted mt-3 mb-0">
+                Application Number:
+                <strong>@Model.ApplicationNumber</strong>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Application Information -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Application Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Student Name</label>
+                    <p class="fw-semibold">
+                        @(Model.Student?.FullName ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Email Address</label>
+                    <p class="fw-semibold">
+                        @(Model.Student?.Email ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Course</label>
+                    <p class="fw-semibold">
+                        @(Model.Course?.Name ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Applied Date</label>
+                    <p class="fw-semibold">
+                        @Model.AppliedAt.ToString("dd MMM yyyy")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Current Status</label>
+                    <p>
+                        <span class="badge bg-@statusClass">
+                            @status
+                        </span>
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Admin Remarks</label>
+                    <p class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Remarks)
+                            ? "No remarks available"
+                            : Model.Remarks)
+                    </p>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+                <a asp-area="Admin"
+                   asp-controller="Applications"
+                   asp-action="Details"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    <i class="bi bi-eye"></i> View Full Details
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Applications"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

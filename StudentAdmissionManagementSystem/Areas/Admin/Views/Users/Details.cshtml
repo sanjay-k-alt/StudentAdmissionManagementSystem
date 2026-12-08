@@ -1,0 +1,127 @@
+﻿@model StudentAdmissionManagementSystem.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "User Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var roles = ViewBag.Roles as IList<string> ?? new List<string>();
+}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">User Details</h2>
+            <p class="text-muted mb-0">View registered user information.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Users"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Users
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Account Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">User ID</label>
+                    <p class="fw-semibold text-break">@Model.Id</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Username</label>
+                    <p class="fw-semibold">@Model.UserName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Email Address</label>
+                    <p class="fw-semibold">@Model.Email</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Phone Number</label>
+                    <p class="fw-semibold">
+                        @(Model.PhoneNumber ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Email Confirmed</label>
+                    <p>
+                        @if (Model.EmailConfirmed)
+                        {
+                            <span class="badge bg-success">Confirmed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Not Confirmed</span>
+                        }
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Phone Confirmed</label>
+                    <p>
+                        @if (Model.PhoneNumberConfirmed)
+                        {
+                            <span class="badge bg-success">Confirmed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Not Confirmed</span>
+                        }
+                    </p>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label class="text-muted">Assigned Roles</label>
+                    <div>
+                        @if (roles.Any())
+                        {
+                            foreach (var role in roles)
+                            {
+                                <span class="badge bg-info text-dark me-1">
+                                    @role
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">No roles assigned</span>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+                <a asp-area="Admin"
+                   asp-controller="Users"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Edit User
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Users"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Close
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,317 @@
+﻿@model StudentAdmissionManagementSystem.Models.AdmissionApplication
+
+@{
+    ViewData["Title"] = "Application Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <span class="details-kicker">APPLICATION REVIEW</span>
+            <h2 class="fw-bold mb-1">Application Details</h2>
+            <p class="text-muted mb-0">Review applicant information and admission documents.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Applications"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Applications
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Application Summary -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center g-3">
+                <div class="col-md-7">
+                    <div class="application-number-label">APPLICATION NUMBER</div>
+                    <h3 class="application-number">@Model.ApplicationNumber</h3>
+                    <div class="text-muted"><i class="bi bi-calendar3 me-1"></i>Applied on @Model.AppliedAt.ToString("dd MMM yyyy")</div>
+                </div>
+
+                <div class="col-md-5 text-md-end">
+                    <div class="small text-muted mb-2">CURRENT STATUS</div>
+                    @if (Model.Status == "Approved")
+                    {
+                        <span class="status-pill approved"><i class="bi bi-check-circle-fill"></i> Approved</span>
+                    }
+                    else if (Model.Status == "Rejected")
+                    {
+                        <span class="status-pill rejected"><i class="bi bi-x-circle-fill"></i> Rejected</span>
+                    }
+                    else
+                    {
+                        <span class="status-pill pending"><i class="bi bi-clock-fill"></i> Pending</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Information -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-person-circle text-primary"></i>
+                Student Information
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="text-muted small">Student Name</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.FullName ?? "Not available")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Email Address</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.Email ?? "Not available")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Phone Number</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.Phone ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Date of Birth</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.DateOfBirth?.ToString("dd MMM yyyy") ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Gender</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.Gender ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">City</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.City ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small">Address</div>
+                    <div class="fw-semibold">
+                        @(Model.Student?.Address ?? "Not provided")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Information -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-book text-primary"></i>
+                Course Information
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="text-muted small">Course Name</div>
+                    <div class="fw-semibold">
+                        @(Model.Course?.Name ?? "Not available")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Course Duration</div>
+                    <div class="fw-semibold">
+                        @(Model.Course?.Duration ?? "Not available")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Course Fees</div>
+                    <div class="fw-semibold text-success">
+                        @(Model.Course == null ? "Not available" : "₹" + Model.Course.Fees.ToString("N2"))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Information -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-mortarboard text-primary"></i>
+                Academic Information
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="text-muted small">Academic Qualification</div>
+                    <div class="fw-semibold">
+                        @(Model.AcademicQualification ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Previous School / College</div>
+                    <div class="fw-semibold">
+                        @(Model.PreviousSchool ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Board Name</div>
+                    <div class="fw-semibold">
+                        @(Model.BoardName ?? "Not provided")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Percentage</div>
+                    <div class="fw-semibold">
+                        @(Model.Percentage?.ToString("0.##") ?? "Not provided")
+                        @if (Model.Percentage.HasValue)
+                        {
+                            <text>%</text>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Remarks -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-chat-left-text text-primary"></i>
+                Admin Remarks
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="mb-0">
+                @(string.IsNullOrWhiteSpace(Model.Remarks)
+                    ? "No remarks added yet."
+                    : Model.Remarks)
+            </p>
+        </div>
+    </div>
+
+    <!-- Uploaded Documents -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-file-earmark-text text-primary"></i>
+                Uploaded Documents
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            @if (Model.Documents != null && Model.Documents.Any())
+            {
+                <div class="list-group">
+                    @foreach (var document in Model.Documents)
+                    {
+                        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <i class="bi bi-file-earmark me-2 text-primary"></i>
+                                <span class="fw-semibold">
+                                    @document.OriginalFileName
+                                </span>
+                                <div class="small text-muted ms-4">
+                                    @document.DocumentType
+                                    |
+                                    @document.UploadedAt.ToString("dd MMM yyyy")
+                                </div>
+                            </div>
+
+                            <span class="badge bg-light text-dark">
+                                @document.FileSize bytes
+                            </span>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    No documents uploaded.
+                </p>
+            }
+        </div>
+    </div>
+
+    <!-- Review Actions -->
+    <div class="review-actions d-flex flex-wrap gap-2 mb-4">
+        @if (Model.Status == "Pending")
+        {
+            <form asp-area="Admin" asp-controller="Applications" asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="status" value="Approved" />
+                <button type="submit" class="btn btn-success px-4"><i class="bi bi-check-lg me-1"></i> Approve</button>
+            </form>
+            <form asp-area="Admin" asp-controller="Applications" asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="status" value="Rejected" />
+                <button type="submit" class="btn btn-danger px-4"><i class="bi bi-x-lg me-1"></i> Reject</button>
+            </form>
+            <a asp-area="Admin" asp-controller="Applications" asp-action="Review" asp-route-id="@Model.Id" class="btn btn-outline-primary px-4">
+                <i class="bi bi-chat-left-text me-1"></i> Add Remarks
+            </a>
+        }
+
+        <a asp-area="Admin"
+           asp-controller="Applications"
+           asp-action="Index"
+           class="btn btn-light border px-4">
+            Back to Applications
+        </a>
+    </div>
+
+<style>
+    .details-kicker { color: #1764d2; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+    .container-fluid > .card { border-radius: 15px; overflow: hidden; }
+    .card-header { border-bottom: 1px solid #edf1f6; }
+    .application-number-label { color: #70819b; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .application-number { color: #102b5c; letter-spacing: .5px; margin: 4px 0 7px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 30px; font-size: 14px; font-weight: 700; }
+    .status-pill.approved { color: #137844; background: #e5f7ed; }
+    .status-pill.pending { color: #8a5c00; background: #fff3d4; }
+    .status-pill.rejected { color: #b02a37; background: #fde7e9; }
+    .card-body .text-muted.small { letter-spacing: .25px; }
+    .list-group-item { border-color: #edf1f6; padding: 14px 16px; }
+    .review-actions form { display: inline-block; }
+    .review-actions .btn { border-radius: 8px; font-weight: 600; }
+</style>
+
+</div>

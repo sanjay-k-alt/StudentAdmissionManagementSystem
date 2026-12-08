@@ -1,0 +1,109 @@
+﻿@model StudentAdmissionManagementSystem.Models.AdmissionApplication
+
+@{
+    ViewData["Title"] = "Review Application";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Review Application</h2>
+            <p class="text-muted mb-0">Review and update admission application status.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Applications"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Details
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Application #@Model.ApplicationNumber</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h6 class="text-muted">Student Name</h6>
+                    <p class="fw-semibold">
+                        @(Model.Student?.FullName ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Course</h6>
+                    <p class="fw-semibold">
+                        @(Model.Course?.Name ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Applied Date</h6>
+                    <p class="fw-semibold">
+                        @Model.AppliedAt.ToString("dd MMM yyyy")
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Current Status</h6>
+                    <span class="badge bg-warning text-dark">
+                        @Model.Status
+                    </span>
+                </div>
+            </div>
+
+            <hr />
+
+            <form asp-area="Admin"
+                  asp-controller="Applications"
+                  asp-action="UpdateStatus"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Application Status</label>
+
+                    <select name="status" class="form-select" required>
+                        <option value="Pending" selected="@(Model.Status == "Pending" ? "selected" : null)">Pending</option>
+                        <option value="Approved" selected="@(Model.Status == "Approved" ? "selected" : null)">Approved</option>
+                        <option value="Rejected" selected="@(Model.Status == "Rejected" ? "selected" : null)">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Admin Remarks</label>
+
+                    <textarea name="remarks"
+                              class="form-control"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Enter remarks about this application...">@Model.Remarks</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Update Application
+                    </button>
+
+                    <a asp-area="Admin"
+                       asp-controller="Applications"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

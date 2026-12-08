@@ -1,0 +1,153 @@
+﻿@model StudentAdmissionManagementSystem.Areas.Admin.Controllers.ChangePasswordInput
+
+@{
+    ViewData["Title"] = "Admin Settings";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-3">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Admin Settings</h2>
+        <p class="text-muted">Manage your profile and account password.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill"></i>
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Admin Profile -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-person-circle"></i> Admin Profile
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Username</label>
+                    <p class="fw-semibold">
+                        @(ViewBag.UserName ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Email Address</label>
+                    <p class="fw-semibold">
+                        @(ViewBag.Email ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Phone Number</label>
+                    <p class="fw-semibold">
+                        @(ViewBag.Phone ?? "Not available")
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-shield-lock"></i> Change Password
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Settings"
+                  asp-action="ChangePassword"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CurrentPassword"
+                               class="form-label fw-semibold">
+                            Current Password
+                        </label>
+
+                        <input asp-for="CurrentPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Enter current password"
+                               autocomplete="current-password" />
+
+                        <span asp-validation-for="CurrentPassword"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NewPassword"
+                               class="form-label fw-semibold">
+                            New Password
+                        </label>
+
+                        <input asp-for="NewPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Enter new password"
+                               autocomplete="new-password" />
+
+                        <span asp-validation-for="NewPassword"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ConfirmPassword"
+                               class="form-label fw-semibold">
+                            Confirm New Password
+                        </label>
+
+                        <input asp-for="ConfirmPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Confirm new password"
+                               autocomplete="new-password" />
+
+                        <span asp-validation-for="ConfirmPassword"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-key-fill"></i> Update Password
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

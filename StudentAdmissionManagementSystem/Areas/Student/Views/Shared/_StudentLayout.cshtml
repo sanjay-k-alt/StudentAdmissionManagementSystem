@@ -1,0 +1,273 @@
+﻿
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var studentName = User.Identity?.Name ?? "Student Account";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Student Portal</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+            body {
+                background: #f3f6fc;
+                font-family: Arial, sans-serif;
+            }
+
+            .student-sidebar {
+                width: 250px;
+                min-height: 100vh;
+                background: #102b5c;
+                position: fixed;
+                top: 0;
+                left: 0;
+                padding: 0 0 22px;
+                color: white;
+                z-index: 1040;
+                transition: transform .25s ease;
+            }
+
+            .student-sidebar a.active {
+                background: #ffc107;
+                color: #102b5c;
+                font-weight: bold;
+                box-shadow: none;
+            }
+
+            .sidebar-toggle,
+            .sidebar-backdrop {
+                display: none;
+            }
+
+            .student-sidebar h4 {
+                font-size: 17px;
+                font-weight: bold;
+                text-align: center;
+                margin: 0;
+                padding: 22px 15px 4px;
+            }
+
+            .student-sidebar h4 i {
+                display: block;
+                color: #ffc107;
+                font-size: 35px;
+                margin-bottom: 10px;
+            }
+
+            .student-sidebar h4 small {
+                display: block;
+                color: #b8c9e5;
+                font-size: 12px;
+                font-weight: normal;
+                margin-top: 4px;
+            }
+
+            .student-sidebar .sidebar-heading {
+                color: #91a9ce;
+                font-size: 11px;
+                font-weight: bold;
+                text-transform: uppercase;
+                padding: 16px 27px 7px;
+                letter-spacing: 1px;
+            }
+
+            .student-sidebar a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #dce7ff;
+                padding: 12px 14px;
+                margin: 0 10px 5px;
+                text-decoration: none;
+                border-radius: 7px;
+                font-size: 14px;
+                transition: .2s;
+            }
+
+            .student-sidebar a i {
+                font-size: 17px;
+                width: 22px;
+            }
+
+            .student-sidebar a:hover,
+            .student-sidebar a.active {
+                background: #24477f;
+                color: white;
+            }
+
+            .student-sidebar a.active {
+                background: #ffc107;
+                color: #102b5c;
+            }
+
+            .student-main {
+                margin-left: 250px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .student-navbar {
+                background: white;
+                padding: 17px 25px;
+                box-shadow: 0 2px 10px rgba(0,0,0,.05);
+            }
+
+            .student-profile-link {
+                color: #17233c;
+                text-decoration: none;
+                border-radius: 8px;
+                padding: 7px 10px;
+                transition: background .2s ease;
+            }
+
+            .student-profile-link:hover {
+                background: #edf3ff;
+                color: #0757c7;
+            }
+
+            .dashboard-content {
+                padding: 30px;
+                flex: 1;
+            }
+
+            .site-footer {
+                background: #071c49;
+                color: white;
+                text-align: center;
+            }
+
+            .dashboard-card {
+                background: white;
+                border: none;
+                border-radius: 13px;
+                padding: 23px;
+                box-shadow: 0 3px 15px rgba(0,0,0,.05);
+                height: 100%;
+            }
+
+            .dashboard-icon {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+                font-size: 23px;
+            }
+
+            .blue-icon { background: #e5efff; color: #0757c7; }
+            .green-icon { background: #e2f8eb; color: #159447; }
+            .purple-icon { background: #f0e8ff; color: #7535ce; }
+
+            @@media(max-width: 768px) {
+                .student-sidebar {
+                    transform: translateX(-100%);
+                    width: 250px;
+                }
+
+                .student-sidebar.open {
+                    transform: translateX(0);
+                }
+
+                .student-main {
+                    margin-left: 0;
+                }
+
+                .sidebar-toggle {
+                    display: inline-flex;
+                }
+
+                .sidebar-backdrop.visible {
+                    display: block;
+                    position: fixed;
+                    inset: 0;
+                    z-index: 1030;
+                    background: rgba(0,0,0,.45);
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="studentSidebar" class="student-sidebar">
+        <h4><i class="bi bi-mortarboard-fill"></i>Student Admission<small>Student Panel</small></h4>
+
+        <div class="sidebar-heading">Main Menu</div>
+        <a class="@(currentController == "Dashboard" ? "active" : "")" asp-area="Student" asp-controller="Dashboard" asp-action="Index">
+            <i class="bi bi-grid"></i> <span class="menu-text">Dashboard</span>
+        </a>
+
+        <div class="sidebar-heading">Admission</div>
+        <a class="@(currentController == "Admission" ? "active" : "")" asp-area="Student" asp-controller="Admission" asp-action="Index">
+            <i class="bi bi-file-earmark-plus"></i> <span class="menu-text">Apply for Admission</span>
+        </a>
+
+        <a class="@(currentController == "Applications" ? "active" : "")" asp-area="Student" asp-controller="Applications" asp-action="Index">
+            <i class="bi bi-folder"></i> <span class="menu-text">My Applications</span>
+        </a>
+
+        <a class="@(currentController == "Profile" ? "active" : "")" asp-area="Student" asp-controller="Profile" asp-action="Index">
+            <i class="bi bi-person"></i> <span class="menu-text">My Profile</span>
+        </a>
+
+        <a asp-area="" asp-controller="Account" asp-action="Logout"
+           onclick="event.preventDefault(); document.getElementById('studentLogout').submit();">
+            <i class="bi bi-box-arrow-right"></i> <span class="menu-text">Logout</span>
+        </a>
+
+        <form id="studentLogout" asp-area="" asp-controller="Account"
+              asp-action="Logout" method="post" class="d-none">
+            @Html.AntiForgeryToken()
+        </form>
+    </aside>
+
+    <div class="student-main">
+        <nav class="student-navbar d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <button id="sidebarToggle" class="btn btn-outline-primary sidebar-toggle" type="button" aria-label="Open navigation">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+            </div>
+            <a asp-area="Student"
+               asp-controller="Profile"
+               asp-action="Index"
+               class="student-profile-link"
+               title="Open my profile">
+                <i class="bi bi-person-circle text-primary me-1"></i> @studentName
+            </a>
+        </nav>
+
+        <main class="dashboard-content">
+            @RenderBody()
+        </main>
+
+        <partial name="~/Views/Shared/_Footer.cshtml" />
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('studentSidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        function closeSidebar() {
+            sidebar?.classList.remove('open');
+            backdrop?.classList.remove('visible');
+        }
+        toggle?.addEventListener('click', () => {
+            sidebar?.classList.add('open');
+            backdrop?.classList.add('visible');
+        });
+        backdrop?.addEventListener('click', closeSidebar);
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

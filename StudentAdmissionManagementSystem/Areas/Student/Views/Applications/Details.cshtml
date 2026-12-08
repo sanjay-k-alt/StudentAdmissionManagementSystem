@@ -1,0 +1,44 @@
+﻿@model StudentAdmissionManagementSystem.Models.AdmissionApplication
+
+@{
+    ViewData["Title"] = "Application Details";
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="dashboard-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold">Application @Model.ApplicationNumber</h3>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Course</dt>
+        <dd class="col-sm-9">@Model.Course?.Name</dd>
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">@Model.Course?.Department?.Name</dd>
+        <dt class="col-sm-3">Applied At</dt>
+        <dd class="col-sm-9">@Model.AppliedAt.ToLocalTime().ToString("f")</dd>
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            <span class="badge text-bg-primary">@Model.Status</span>
+        </dd>
+        <dt class="col-sm-3">Remarks</dt>
+        <dd class="col-sm-9">@(Model.Remarks ?? "No remarks yet.")</dd>
+    </dl>
+
+    <h5 class="mt-4">Documents</h5>
+    @if (Model.Documents.Count == 0)
+    {
+        <p class="text-muted">No documents have been uploaded.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var document in Model.Documents)
+            {
+                <li><a href="@document.FilePath" target="_blank" rel="noopener">@document.DocumentType - @document.OriginalFileName</a>
+                </li>
+            }
+        </ul>
+    }
+</div>

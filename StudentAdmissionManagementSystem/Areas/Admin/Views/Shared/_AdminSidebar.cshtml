@@ -1,0 +1,155 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    string Active(string controller)
+    {
+        return currentController == controller ? "active" : "";
+    }
+}
+
+<style>
+    .sidebar-brand {
+        padding: 22px 15px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+        .sidebar-brand i {
+            font-size: 35px;
+            color: #ffc107;
+        }
+
+        .sidebar-brand h5 {
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-brand small {
+            color: #b8c9e5;
+        }
+
+    .sidebar-menu {
+        padding: 15px 10px;
+    }
+
+    .sidebar-heading {
+        color: #91a9ce;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        padding: 12px 12px 7px;
+        letter-spacing: 1px;
+    }
+
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #dce6f5;
+        text-decoration: none;
+        padding: 12px 14px;
+        margin-bottom: 5px;
+        border-radius: 7px;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+        .sidebar-menu a i {
+            font-size: 17px;
+            width: 22px;
+        }
+
+        .sidebar-menu a:hover {
+            background: #24477f;
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            background: #ffc107;
+            color: #102b5c;
+            font-weight: bold;
+        }
+</style>
+
+<div class="sidebar-brand">
+    <i class="bi bi-mortarboard-fill"></i>
+    <h5>Student Admission</h5>
+    <small>Admin Panel</small>
+</div>
+
+<div class="sidebar-menu">
+
+    <div class="sidebar-heading">Main Menu</div>
+
+    <a asp-area="Admin"
+       asp-controller="Dashboard"
+       asp-action="Index"
+       class="@Active("Dashboard")">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
+
+    <div class="sidebar-heading">Management</div>
+
+    <a asp-area="Admin"
+       asp-controller="Students"
+       asp-action="Index"
+       class="@Active("Students")">
+        <i class="bi bi-people-fill"></i>
+        Students
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Courses"
+       asp-action="Index"
+       class="@Active("Courses")">
+        <i class="bi bi-book-fill"></i>
+        Courses
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Departments"
+       asp-action="Index"
+       class="@Active("Departments")">
+        <i class="bi bi-building"></i>
+        Departments
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Applications"
+       asp-action="Index"
+       class="@Active("Applications")">
+        <i class="bi bi-file-earmark-text-fill"></i>
+        Applications
+    </a>
+
+    <div class="sidebar-heading">Administration</div>
+
+    <a asp-area="Admin"
+       asp-controller="Reports"
+       asp-action="Index"
+       class="@Active("Reports")">
+        <i class="bi bi-bar-chart-fill"></i>
+        Reports
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Users"
+       asp-action="Index"
+       class="@Active("Users")">
+        <i class="bi bi-person-gear"></i>
+        Manage Users
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Settings"
+       asp-action="Index"
+       class="@Active("Settings")">
+        <i class="bi bi-gear-fill"></i>
+        Settings
+    </a>
+
+</div>

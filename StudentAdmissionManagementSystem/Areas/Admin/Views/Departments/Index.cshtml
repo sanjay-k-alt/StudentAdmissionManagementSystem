@@ -1,0 +1,167 @@
+﻿@model IEnumerable<StudentAdmissionManagementSystem.Models.Department>
+
+@{
+    ViewData["Title"] = "Manage Departments";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var departments = Model?.ToList() ?? new List<StudentAdmissionManagementSystem.Models.Department>();
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Manage Departments</h2>
+            <p class="text-muted mb-0">View and manage university departments</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Departments"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Department
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted">Total Departments</div>
+                    <h3 class="fw-bold mb-0">@departments.Count</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <div class="row align-items-center g-2">
+                <div class="col-md-6">
+                    <h5 class="mb-0 fw-bold">Department List</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text"
+                           id="departmentSearch"
+                           class="form-control"
+                           placeholder="Search departments..." />
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Department Name</th>
+                            <th>Description</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentTable">
+
+                        @if (departments.Any())
+                        {
+                            foreach (var department in departments)
+                            {
+                                <tr>
+                                    <td>@department.Id</td>
+
+                                    <td class="fw-semibold">
+                                        @department.Name
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(department.Description)
+                                            ? "No description"
+                                            : department.Description)
+                                    </td>
+
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Departments"
+                                               asp-action="Details"
+                                               asp-route-id="@department.Id"
+                                               class="btn btn-sm btn-outline-info"
+                                               title="View">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Departments"
+                                               asp-action="Edit"
+                                               asp-route-id="@department.Id"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Departments"
+                                               asp-action="Delete"
+                                               asp-route-id="@department.Id"
+                                               class="btn btn-sm btn-outline-danger"
+                                               title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="bi bi-building fs-2 d-block mb-2"></i>
+                                    No departments found. Add your first department.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("departmentSearch").addEventListener("keyup", function() {
+            const searchText = this.value.toLowerCase();
+
+            document.querySelectorAll("#departmentTable tr").forEach(row => {
+                row.style.display =
+                    row.innerText.toLowerCase().includes(searchText) ? "" : "none";
+            });
+        });
+    </script>
+}

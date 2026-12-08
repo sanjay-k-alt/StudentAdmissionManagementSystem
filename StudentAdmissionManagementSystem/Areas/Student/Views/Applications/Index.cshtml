@@ -1,0 +1,48 @@
+﻿@model IReadOnlyList<StudentAdmissionManagementSystem.Models.AdmissionApplication>
+
+@{
+    ViewData["Title"] = "My Applications";
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="dashboard-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="fw-bold mb-1">My Applications</h3>
+            <p class="text-muted mb-0">Track your submitted admission applications.</p>
+        </div>
+        <a asp-area="Student" asp-controller="Admission" asp-action="Index" class="btn btn-primary">New Application</a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">You have not submitted an application yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Application No.</th><th>Course</th><th>Applied At</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var application in Model)
+                {
+                    <tr>
+                        <td>@application.ApplicationNumber</td>
+                        <td>@application.Course?.Name</td>
+                        <td>@application.AppliedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td><span class="badge text-bg-@(application.Status == "Approved" ? "success" : application.Status == "Rejected" ? "danger" : "warning")">@application.Status</span></td>
+                        <td><a asp-action="Details" asp-route-id="@application.Id" class="btn btn-sm btn-outline-primary">Details</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

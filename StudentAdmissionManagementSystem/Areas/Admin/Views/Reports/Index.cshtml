@@ -1,0 +1,205 @@
+﻿@model IEnumerable<StudentAdmissionManagementSystem.Models.AdmissionApplication>
+
+@{
+    ViewData["Title"] = "Admission Reports";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var applications = Model?.ToList() ?? new List<StudentAdmissionManagementSystem.Models.AdmissionApplication>();
+
+    var totalApplications = applications.Count;
+    var approvedApplications = applications.Count(a => a.Status == "Approved");
+    var pendingApplications = applications.Count(a => a.Status == "Pending");
+    var rejectedApplications = applications.Count(a => a.Status == "Rejected");
+
+    var startDate = Context.Request.Query["startDate"].ToString();
+    var endDate = Context.Request.Query["endDate"].ToString();
+}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Admission Reports</h2>
+            <p class="text-muted mb-0">View and analyze admission application records.</p>
+        </div>
+
+        <button type="button" class="btn btn-outline-primary" onclick="window.print()">
+            <i class="bi bi-printer"></i> Print Report
+        </button>
+    </div>
+
+    <!-- Date Filter -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="get"
+                  asp-area="Admin"
+                  asp-controller="Reports"
+                  asp-action="Index">
+
+                <div class="row align-items-end">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">Start Date</label>
+                        <input type="date"
+                               name="startDate"
+                               value="@startDate"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">End Date</label>
+                        <input type="date"
+                               name="endDate"
+                               value="@endDate"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i> Filter Report
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="Reports"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                            Reset
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Applications</p>
+                    <h3 class="fw-bold text-primary">@totalApplications</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Approved</p>
+                    <h3 class="fw-bold text-success">@approvedApplications</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Pending</p>
+                    <h3 class="fw-bold text-warning">@pendingApplications</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Rejected</p>
+                    <h3 class="fw-bold text-danger">@rejectedApplications</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Applications Table -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Application Report</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Application No.</th>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (applications.Any())
+                        {
+                            @foreach (var application in applications)
+                            {
+                                <tr>
+                                    <td>@application.ApplicationNumber</td>
+                                    <td>@(application.Student?.FullName ?? "N/A")</td>
+                                    <td>@(application.Student?.Email ?? "N/A")</td>
+                                    <td>@(application.Course?.Name ?? "N/A")</td>
+                                    <td>@application.AppliedAt.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        @if (application.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else if (application.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">Rejected</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @application.Status
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-area="Admin"
+                                           asp-controller="Applications"
+                                           asp-action="Details"
+                                           asp-route-id="@application.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    No applications found for the selected dates.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    @@media print {
+        .btn, form, nav, aside {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+        }
+
+        .card {
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
+    }
+</style>

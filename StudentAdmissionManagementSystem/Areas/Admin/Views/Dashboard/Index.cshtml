@@ -1,0 +1,432 @@
+﻿@using StudentAdmissionManagementSystem.Models
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    int totalStudents = ViewBag.TotalStudents ?? 0;
+    int totalCourses = ViewBag.TotalCourses ?? 0;
+    int totalDepartments = ViewBag.TotalDepartments ?? 0;
+    int totalApplications = ViewBag.TotalApplications ?? 0;
+    int approved = ViewBag.ApprovedApplications ?? 0;
+    int pending = ViewBag.PendingApplications ?? 0;
+    int rejected = ViewBag.RejectedApplications ?? 0;
+
+    var recentApplications =
+        ViewBag.RecentApplications as List<AdmissionApplication>
+        ?? new List<AdmissionApplication>();
+
+    var trendLabels = ViewBag.TrendLabels as List<string> ?? new List<string>();
+    var trendValues = ViewBag.TrendValues as List<int> ?? new List<int>();
+}
+
+<div class="container-fluid py-3">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Admin Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome to Student Admission Management System
+            </p>
+        </div>
+
+        <span class="badge bg-primary p-2">
+            <i class="bi bi-calendar3"></i>
+            @DateTime.Now.ToString("dd MMM yyyy")
+        </span>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Total Students</p>
+                        <h2 class="fw-bold">@totalStudents</h2>
+                        <span class="text-success small">
+                            Registered students
+                        </span>
+                    </div>
+                    <div class="dashboard-icon bg-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Applications</p>
+                        <h2 class="fw-bold">@totalApplications</h2>
+                        <span class="text-primary small">
+                            Total applications
+                        </span>
+                    </div>
+                    <div class="dashboard-icon bg-info">
+                        <i class="bi bi-file-earmark-text-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Total Courses</p>
+                        <h2 class="fw-bold">@totalCourses</h2>
+                        <span class="text-success small">
+                            Available courses
+                        </span>
+                    </div>
+                    <div class="dashboard-icon bg-success">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Departments</p>
+                        <h2 class="fw-bold">@totalDepartments</h2>
+                        <span class="text-warning small">
+                            Total departments
+                        </span>
+                    </div>
+                    <div class="dashboard-icon bg-warning">
+                        <i class="bi bi-building-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Status -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        Approved Applications
+                    </h5>
+                    <h2 class="text-success fw-bold">@approved</h2>
+                    <div class="progress mt-3" style="height:10px">
+                        <div class="progress-bar bg-success"
+                             style="width:@(totalApplications == 0 ? 0 : approved * 100.0 / totalApplications)%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-clock-fill text-warning"></i>
+                        Pending Applications
+                    </h5>
+                    <h2 class="text-warning fw-bold">@pending</h2>
+                    <div class="progress mt-3" style="height:10px">
+                        <div class="progress-bar bg-warning"
+                             style="width:@(totalApplications == 0 ? 0 : pending * 100.0 / totalApplications)%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-x-circle-fill text-danger"></i>
+                        Rejected Applications
+                    </h5>
+                    <h2 class="text-danger fw-bold">@rejected</h2>
+                    <div class="progress mt-3" style="height:10px">
+                        <div class="progress-bar bg-danger"
+                             style="width:@(totalApplications == 0 ? 0 : rejected * 100.0 / totalApplications)%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+            <div class="dashboard-panel h-100">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">OVERVIEW</span>
+                        <h5 class="fw-bold mb-0">Admission Trend</h5>
+                    </div>
+                    <span class="panel-icon blue"><i class="bi bi-graph-up-arrow"></i></span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="admissionTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="dashboard-panel h-100">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">BREAKDOWN</span>
+                        <h5 class="fw-bold mb-0">Application Status</h5>
+                    </div>
+                    <span class="panel-icon green"><i class="bi bi-pie-chart-fill"></i></span>
+                </div>
+                <div class="status-chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+                <div class="status-legend">
+                    <span><i class="legend-dot approved"></i> Approved <strong>@approved</strong></span>
+                    <span><i class="legend-dot pending"></i> Pending <strong>@pending</strong></span>
+                    <span><i class="legend-dot rejected"></i> Rejected <strong>@rejected</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Applications -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">Recent Applications</h5>
+
+            <a asp-area="Admin"
+               asp-controller="Applications"
+               asp-action="Index"
+               class="btn btn-primary btn-sm">
+                View All
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Application No.</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (recentApplications.Any())
+                        {
+                            @foreach (var application in recentApplications)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        @application.ApplicationNumber
+                                    </td>
+
+                                    <td>
+                                        @(application.Student?.FullName ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(application.Course?.Name ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @application.AppliedAt.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (application.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+
+                                        else if (application.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">Rejected</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @application.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <a asp-area="Admin"
+                                           asp-controller="Applications"
+                                           asp-action="Details"
+                                           asp-route-id="@application.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+                                    No admission applications found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .dashboard-card {
+        border-radius: 12px;
+        transition: transform .2s ease;
+    }
+
+    .dashboard-panel {
+        background: #fff;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 4px 18px rgba(16, 43, 92, .06);
+    }
+
+    .panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .panel-kicker {
+        display: block;
+        color: #6d82a5;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        margin-bottom: 4px;
+    }
+
+    .panel-icon {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        font-size: 18px;
+    }
+
+    .panel-icon.blue { color: #1764d2; background: #eaf2ff; }
+    .panel-icon.green { color: #159447; background: #e6f8ed; }
+    .chart-container { height: 245px; position: relative; }
+    .status-chart-container { height: 190px; position: relative; }
+    .status-legend { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; color: #62718b; font-size: 12px; }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+    .legend-dot.approved { background: #20a464; }
+    .legend-dot.pending { background: #f5ad24; }
+    .legend-dot.rejected { background: #e55353; }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .dashboard-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 25px;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .table th {
+        font-size: 13px;
+        color: #495057;
+        white-space: nowrap;
+    }
+
+    .table td {
+        font-size: 14px;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+    const trendLabels = @Html.Raw(JsonSerializer.Serialize(trendLabels));
+    const trendValues = @Html.Raw(JsonSerializer.Serialize(trendValues));
+
+    new Chart(document.getElementById('admissionTrendChart'), {
+        type: 'line',
+        data: {
+            labels: trendLabels,
+            datasets: [{
+                label: 'Applications',
+                data: trendValues,
+                borderColor: '#1764d2',
+                backgroundColor: 'rgba(23, 100, 210, .12)',
+                borderWidth: 3,
+                pointRadius: 4,
+                pointBackgroundColor: '#1764d2',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                fill: true,
+                tension: .4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#edf1f7' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Approved', 'Pending', 'Rejected'],
+            datasets: [{ data: [@approved, @pending, @rejected], backgroundColor: ['#20a464', '#f5ad24', '#e55353'], borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>

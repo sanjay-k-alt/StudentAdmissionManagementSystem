@@ -1,0 +1,303 @@
+﻿@model StudentAdmissionManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container-fluid py-3">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Student Details</h2>
+            <p class="text-muted mb-0">
+                View complete student profile information.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Students"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Students
+        </a>
+    </div>
+
+    <!-- Student Profile -->
+    <div class="row g-4">
+
+        <!-- Profile Card -->
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm text-center">
+
+                <div class="profile-header"></div>
+
+                <div class="card-body">
+
+                    <div class="profile-avatar">
+                        @if (!string.IsNullOrWhiteSpace(Model.FullName))
+                        {
+                            @Model.FullName.Substring(0, 1).ToUpper()
+                        }
+                    </div>
+
+                    <h4 class="fw-bold mt-3 mb-1">
+                        @Model.FullName
+                    </h4>
+
+                    <p class="text-muted mb-2">
+                        Student ID: #@Model.Id
+                    </p>
+
+                    <span class="badge bg-primary">
+                        Registered Student
+                    </span>
+
+                    <hr />
+
+                    <div class="text-start">
+
+                        <p class="mb-3">
+                            <i class="bi bi-envelope-fill text-primary me-2"></i>
+                            <strong>Email</strong>
+                            <br />
+                            <span class="text-muted ms-4">
+                                @Model.Email
+                            </span>
+                        </p>
+
+                        <p class="mb-3">
+                            <i class="bi bi-telephone-fill text-success me-2"></i>
+                            <strong>Phone</strong>
+                            <br />
+                            <span class="text-muted ms-4">
+                                @(Model.Phone ?? "Not provided")
+                            </span>
+                        </p>
+
+                        <p class="mb-0">
+                            <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                            <strong>Location</strong>
+                            <br />
+                            <span class="text-muted ms-4">
+                                @(Model.City ?? "N/A"),
+                                @(Model.State ?? "N/A")
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Personal Information -->
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-person-vcard text-primary me-2"></i>
+                        Personal Information
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Full Name</label>
+                            <p class="detail-value">@Model.FullName</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Email Address</label>
+                            <p class="detail-value">@Model.Email</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Phone Number</label>
+                            <p class="detail-value">
+                                @(Model.Phone ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Date of Birth</label>
+                            <p class="detail-value">
+                                @(Model.DateOfBirth?.ToString("dd MMMM yyyy")
+                                  ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Gender</label>
+                            <p class="detail-value">
+                                @(Model.Gender ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="detail-label">Student ID</label>
+                            <p class="detail-value">#@Model.Id</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Address Information -->
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-geo-alt text-danger me-2"></i>
+                        Address Information
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-4">
+
+                        <div class="col-12">
+                            <label class="detail-label">Full Address</label>
+                            <p class="detail-value">
+                                @(Model.Address ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="detail-label">City</label>
+                            <p class="detail-value">
+                                @(Model.City ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="detail-label">State</label>
+                            <p class="detail-value">
+                                @(Model.State ?? "Not provided")
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="detail-label">Postal Code</label>
+                            <p class="detail-value">
+                                @(Model.PostalCode ?? "Not provided")
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-shield-check text-success me-2"></i>
+                        Account Information
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <label class="detail-label">
+                        Linked Identity User
+                    </label>
+
+                    <p class="detail-value">
+                        @if (!string.IsNullOrEmpty(Model.UserId))
+                        {
+                            <span class="badge bg-success">
+                                Account Linked
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                No Login Account Linked
+                            </span>
+                        }
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+                <a asp-area="Admin"
+                   asp-controller="Students"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Students"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Edit Student
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .profile-header {
+        height: 110px;
+        background: linear-gradient(135deg, #0d47a1, #3b82f6);
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        margin: -60px auto 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border: 5px solid white;
+        border-radius: 50%;
+        color: #0d6efd;
+        font-size: 38px;
+        font-weight: 700;
+        box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    }
+
+    .detail-label {
+        display: block;
+        color: #6c757d;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .detail-value {
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+</style>

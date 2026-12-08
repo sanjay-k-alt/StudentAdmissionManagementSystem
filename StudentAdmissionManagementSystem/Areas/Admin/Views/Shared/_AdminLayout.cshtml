@@ -1,0 +1,128 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Student Admission Management System</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+            body {
+                margin: 0;
+                background-color: #f4f6fa;
+                font-family: Arial, sans-serif;
+            }
+
+            .admin-wrapper {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            .admin-sidebar {
+                width: 250px;
+                min-width: 250px;
+                background: #102b5c;
+                color: white;
+                position: fixed;
+                inset: 0 auto 0 0;
+                overflow-y: auto;
+                z-index: 1030;
+            }
+
+            .admin-main {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                margin-left: 250px;
+                min-height: 100vh;
+            }
+
+            .admin-content {
+                padding: 25px;
+                flex: 1;
+            }
+
+            .admin-topbar {
+                background: white;
+                padding: 15px 25px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .admin-main .site-footer {
+                background: #102b5c;
+                color: #dce6f5;
+                border-top: 1px solid rgba(255,255,255,.12);
+            }
+
+            .admin-main .site-footer h5 {
+                color: #fff;
+            }
+
+            @@media (max-width: 768px) {
+                .admin-wrapper {
+                    display: block;
+                }
+
+                .admin-sidebar {
+                    position: static;
+                    width: 100%;
+                    min-width: 100%;
+                    max-height: none;
+                }
+
+                .admin-main {
+                    margin-left: 0;
+                }
+
+                .admin-content {
+                    padding: 15px;
+                }
+            }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <partial name="~/Areas/Admin/Views/Shared/_AdminSidebar.cshtml" />
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+
+            <!-- Admin Navbar -->
+            <header class="admin-topbar">
+                <partial name="~/Areas/Admin/Views/Shared/_AdminNavbar.cshtml" />
+            </header>
+
+            <!-- Page Content -->
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <partial name="~/Views/Shared/_Footer.cshtml" />
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

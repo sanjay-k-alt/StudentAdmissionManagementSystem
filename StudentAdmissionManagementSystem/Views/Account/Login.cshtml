@@ -1,0 +1,55 @@
+﻿@model StudentAdmissionManagementSystem.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-art login-art">
+            <div class="auth-brand"><i class="bi bi-mortarboard-fill"></i><span>Student Admission<br /><small>Management System</small></span></div>
+            <div class="auth-art-content">
+                <i class="bi bi-person-workspace auth-art-icon"></i>
+                <h2>Welcome back!</h2>
+                <p>Continue your academic journey with us.</p>
+            </div>
+        </div>
+        <div class="auth-form-panel">
+            <div class="auth-heading">
+                <span class="auth-kicker">STUDENT PORTAL</span>
+                <h2>Student Login</h2>
+                <p>Sign in to manage your admission application.</p>
+            </div>
+
+                <form asp-controller="Account" asp-action="Login" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="auth-field">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <div class="input-icon"><i class="bi bi-envelope"></i><input asp-for="Email" class="form-control" placeholder="Enter your email" /></div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <div class="input-icon"><i class="bi bi-lock"></i><input asp-for="Password" class="form-control" placeholder="Enter your password" /><button type="button" class="password-toggle" data-target="Password"><i class="bi bi-eye"></i></button></div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-options">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+                        <a asp-controller="Account" asp-action="ForgotPassword">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn auth-submit w-100">Login <i class="bi bi-arrow-right ms-1"></i></button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Don't have an account? <a asp-controller="Account" asp-action="Register">Register</a>
+                </p>
+        </div>
+    </div>
+</div>

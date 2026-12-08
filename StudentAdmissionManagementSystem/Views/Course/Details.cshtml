@@ -1,0 +1,54 @@
+﻿@model StudentAdmissionManagementSystem.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <span class="badge bg-primary mb-2">Course Details</span>
+                            <h1 class="fw-bold mb-1">@Model.Name</h1>
+                            <p class="text-muted mb-0">@Model.Department?.Name</p>
+                        </div>
+                        <span class="badge bg-success">Available</span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted d-block">Duration</small>
+                                <strong>@Model.Duration</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted d-block">Available Seats</small>
+                                <strong>@Model.Seats</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted d-block">Course Fees</small>
+                                <strong>@Model.Fees.ToString("C")</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        Register or log in as a student to submit an admission application for this course.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Course" asp-action="Index" class="btn btn-outline-secondary">Back to Courses</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Register to Apply</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
